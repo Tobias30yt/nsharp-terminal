@@ -1,0 +1,108 @@
+#link project.link
+
+// Allocation-free ANSI/VT sequences. Functions only copy bytes into a
+// caller-owned buffer; applications choose when/how to write them.
+class Terminal (
+    fn write_sequence[sequence: *u8, count: usize, output: *u8, capacity: usize] -> i64 (
+        if capacity < count (return -1)
+        var index: usize = 0
+        unsafe (
+            while index < count (
+                *(output + (index as i64)) = *(sequence + (index as i64))
+                index = index + 1
+            )
+        )
+        return count as i64
+    )
+
+    fn red[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 49, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn green[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 50, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn yellow[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 51, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn blue[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 52, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn magenta[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 53, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn cyan[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 54, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn white[output: *u8, capacity: usize] -> i64 (
+        let sequence: [5]u8 = [27, 91, 51, 55, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 5, output, capacity]
+    )
+
+    fn bold[output: *u8, capacity: usize] -> i64 (
+        let sequence: [4]u8 = [27, 91, 49, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 4, output, capacity]
+    )
+
+    fn dim[output: *u8, capacity: usize] -> i64 (
+        let sequence: [4]u8 = [27, 91, 50, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 4, output, capacity]
+    )
+
+    fn reset[output: *u8, capacity: usize] -> i64 (
+        let sequence: [4]u8 = [27, 91, 48, 109]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 4, output, capacity]
+    )
+
+    fn clear_screen[output: *u8, capacity: usize] -> i64 (
+        let sequence: [7]u8 = [27, 91, 50, 74, 27, 91, 72]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 7, output, capacity]
+    )
+
+    fn clear_line[output: *u8, capacity: usize] -> i64 (
+        let sequence: [4]u8 = [27, 91, 50, 75]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 4, output, capacity]
+    )
+
+    fn cursor_home[output: *u8, capacity: usize] -> i64 (
+        let sequence: [3]u8 = [27, 91, 72]
+        var pointer: *u8 = output
+        unsafe (pointer = (&sequence) as *u8)
+        return Terminal.write_sequence[pointer, 3, output, capacity]
+    )
+)

@@ -1,0 +1,13 @@
+extern "C" fn Terminal.red[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.green[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.yellow[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.blue[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.magenta[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.cyan[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.white[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.bold[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.dim[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.reset[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.clear_screen[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.clear_line[output:*u8,capacity:usize] -> i64
+extern "C" fn Terminal.cursor_home[output:*u8,capacity:usize] -> i64

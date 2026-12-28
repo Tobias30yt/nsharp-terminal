@@ -1,0 +1,23 @@
+{
+  "format": "nsharp-ill-v1",
+  "name": "terminal",
+  "version": "0.1.0",
+  "sources": ["src/terminal.n"],
+  "exports_file": "library.exports",
+  "exports": [
+    "Terminal.red",
+    "Terminal.green",
+    "Terminal.yellow",
+    "Terminal.blue",
+    "Terminal.magenta",
+    "Terminal.cyan",
+    "Terminal.white",
+    "Terminal.bold",
+    "Terminal.dim",
+    "Terminal.reset",
+    "Terminal.clear_screen",
+    "Terminal.clear_line",
+    "Terminal.cursor_home"
+  ],
+  "dependencies": []
+}

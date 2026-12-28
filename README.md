@@ -1,0 +1,43 @@
+# N# Terminal Utilities
+
+Small, allocation-free ANSI/VT control sequences for N# applications. The
+library writes raw bytes into caller-owned buffers; it does not allocate,
+perform I/O, or assume a runtime. The application decides whether its terminal
+supports ANSI/VT sequences and how to write the returned bytes.
+
+## Build
+
+With a native NSDK installation:
+
+```powershell
+nsdk build
+```
+
+This creates `build/terminal.ill` from `src/terminal.n` through the native
+library builder. No Python packer is used.
+
+## Use
+
+Select `terminal.ill` in your application's `project.link`, then import the
+functions you need:
+
+```text
+terminal.ill
+#autoimport main.n [import Terminal.red]
+#autoimport main.n [import Terminal.reset]
+#autoimport main.n [import Terminal.clear_screen]
+```
+
+Each function takes an output pointer and capacity, writes its sequence if the
+buffer is large enough, and returns the number of bytes written. It returns
+`-1` when the buffer is too small. The bytes are not NUL terminated.
+
+Available sequences: `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`,
+`white`, `bold`, `dim`, `reset`, `clear_screen`, `clear_line`, and `cursor_home`.
+ANSI/VT support depends on the terminal and host configuration.
+
+## Package
+
+The checked-in `terminal.ill` is the release asset. `library.json` is the
+authoritative `nsharp-ill-v1` package manifest; `library.exports` defines the
+public ABI. The package has no dependencies.
