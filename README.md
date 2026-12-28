@@ -28,9 +28,19 @@ terminal.ill
 #autoimport main.n [import Terminal.clear_screen]
 ```
 
-Each function takes an output pointer and capacity, writes its sequence if the
-buffer is large enough, and returns the number of bytes written. It returns
-`-1` when the buffer is too small. The bytes are not NUL terminated.
+`Terminal.print[data, length]` and `Terminal.println[data, length]` write the
+given number of bytes to stdout. The caller owns the byte buffer; text does not
+need a NUL terminator. Both return `true` when the full write succeeds.
+`println` appends CRLF.
+
+`Terminal.print` and `Terminal.println` use the current Windows process stdout
+handle through `kernel32.dll`, so they are intended for Windows console
+applications. ANSI/VT sequence support depends on the terminal and host
+configuration.
+
+The ANSI/VT sequence functions take an output pointer and capacity, write their
+sequence if the buffer is large enough, and return the number of bytes written.
+They return `-1` when the buffer is too small. The bytes are not NUL terminated.
 
 Available sequences: `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`,
 `white`, `bold`, `dim`, `reset`, `clear_screen`, `clear_line`, and `cursor_home`.

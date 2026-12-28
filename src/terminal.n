@@ -3,6 +3,29 @@
 // Allocation-free ANSI/VT sequences. Functions only copy bytes into a
 // caller-owned buffer; applications choose when/how to write them.
 class Terminal (
+    extern "kernel32.dll" fn GetStdHandle[which: i32] -> *u8
+    extern "kernel32.dll" fn WriteFile[file: *u8, buffer: *u8, bytes: u32, written: *u32, overlapped: usize] -> bool
+
+    // Writes exactly length bytes. The caller owns the byte buffer.
+    fn write_to[handle: *u8, data: *u8, length: u32] -> bool (
+        var written: u32 = 0
+        let ok: bool = Terminal.WriteFile[handle, data, length, &written, 0]
+        return ok && written == length
+    )
+
+    // Default output functions target the process stdout handle.
+    fn print[data: *u8, length: u32] -> bool (
+        return Terminal.write_to[Terminal.GetStdHandle[-11], data, length]
+    )
+
+    fn println[data: *u8, length: u32] -> bool (
+        if !Terminal.print[data, length] (return false)
+        let newline: [2]u8 = [13, 10]
+        var pointer: *u8 = data
+        unsafe (pointer = (&newline) as *u8)
+        return Terminal.print[pointer, 2]
+    )
+
     fn write_sequence[sequence: *u8, count: usize, output: *u8, capacity: usize] -> i64 (
         if capacity < count (return -1)
         var index: usize = 0

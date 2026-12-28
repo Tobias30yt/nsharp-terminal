@@ -1,3 +1,5 @@
+extern "C" fn Terminal.print[data:*u8,length:u32] -> bool
+extern "C" fn Terminal.println[data:*u8,length:u32] -> bool
 extern "C" fn Terminal.red[output:*u8,capacity:usize] -> i64
 extern "C" fn Terminal.green[output:*u8,capacity:usize] -> i64
 extern "C" fn Terminal.yellow[output:*u8,capacity:usize] -> i64
